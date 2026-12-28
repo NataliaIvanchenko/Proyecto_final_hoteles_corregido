@@ -1,0 +1,236 @@
+INFORME FINAL: RESERVAS Y CANCELACIONES EN DOS HOTELES DE PORTUGAL
+
+1. Objetivo y datos
+Se estudian las reservas de dos hoteles portugueses con llegada entre julio
+de 2015 y agosto de 2017: un hotel de ciudad en Lisboa y un hotel resort en
+el Algarve. Las preguntas son:
+- ¿Cómo evolucionan las reservas y el precio a lo largo del año?
+- ¿De qué países proceden los clientes?
+- ¿Qué segmentos de mercado cancelan más?
+- ¿Qué características de la reserva se relacionan con la cancelación?
+- ¿Cambia la cancelación según el tiempo que hizo el día de llegada?
+
+Los datos hoteleros proceden de Antonio, de Almeida y Nunes (2019), publicados en
+Data in Brief con licencia CC BY 4.0. El original tiene 119.390 filas y
+32 columnas; cada fila es una reserva. La tabla limpia tiene 53 columnas
+y conserva todas las filas. Se añadieron los datos diarios de Open-Meteo
+(ERA5) por fecha prevista de llegada y zona. Los 793 días de Lisboa y los
+793 de Faro cubren todas las reservas sin multiplicarlas. Faro se usa como
+referencia del Algarve porque se desconoce la localización exacta del resort.
+
+2. Limpieza
+Se creó la fecha de llegada, se tradujeron las categorías al español y se
+calcularon las noches, los huéspedes, las estancias realizadas, las noches
+vendidas y el ingreso estimado. El original no se modificó.
+
+Decisiones principales:
+- "NULL" en agencia y empresa se trata como "No aplica", porque los autores
+  indican que no es un dato ausente. En país (488 filas) se indica
+  "Sin información".
+- Los 4 valores ausentes de niños se dejan vacíos; no se suponen ceros.
+- 180 reservas sin ningún adulto, niño ni bebé se consideran incoherentes y
+  quedan fuera del análisis. Se analizan 119.210 reservas.
+- El precio medio por noche (ADR) se analiza solo en estancias realizadas,
+  con al menos una noche y un precio mayor que 0 y no superior a 1.000:
+  73.388 estancias. Se excluyen un precio negativo (-6,38) y uno de 5.400,
+  muy lejos del resto (el percentil 99,9 está en torno a 326).
+- Las 1.959 reservas con precio 0 se conservan, pero no entran en las medias
+  de precio. El segmento con más casos es cortesía (680).
+- Las listas de revisión están en datos/limpios/revision_registros.csv y
+  resultados/calidad_datos.csv.
+
+De las 75.011 salidas registradas, 622 tienen cero noches. Se mantienen por
+su estado de salida, aunque no se conoce el motivo. No aportan noches ni
+ingresos y se excluyen del precio por noche.
+
+Filas idénticas
+Hay 31.994 filas exactamente iguales a otra en las 32 columnas. El conjunto
+no tiene identificador de reserva, por lo que no se puede saber si son
+duplicados o reservas distintas con los mismos datos (por ejemplo, varias
+habitaciones de un mismo grupo). Se conservan, pero se repiten los cálculos
+principales sin ellas para ver cuánto cambian:
+
+Versión                 Reservas   Cancelación total   Ciudad    Resort
+Todas las filas          119.210        37,08 %         41,79 %   27,77 %
+Sin filas idénticas       87.230        27,52 %         30,10 %   23,48 %
+
+De las 31.994 repeticiones originales, 31.980 siguen en la muestra analizada.
+El hotel de ciudad mantiene la tasa más alta en ambos escenarios.
+Son dos estimaciones según el tratamiento de las repeticiones.
+
+3. Descripción general
+                         Hotel de ciudad   Hotel resort   Ambos
+Reservas                      79.163          40.047      119.210
+Tasa de cancelación           41,79 %         27,77 %     37,08 %
+Estancias realizadas          46.084          28.927       75.011
+Noches vendidas              134.468         119.824      254.292
+Precio medio por noche        108,04           97,61       103,12
+Antelación mediana (días)         74              57           69
+
+El precio medio por noche es el ingreso estimado dividido entre las noches
+con tarifa válida (252.015 de 254.292). Se excluyen 2.267 noches a precio
+cero y 10 con precio incoherente. La fuente no indica la moneda. La mediana del precio por estancia
+es 100,30 en el hotel de ciudad y 74,00 en el resort: el resort tiene precios
+mucho más variables (desviación típica 58,33 frente a 37,57).
+
+La antelación tiene una media de 104,11 días y una mediana de 69: algunas
+reservas se hacen con más de un año de margen (máximo 737 días).
+
+4. Evolución mensual
+El mes con más reservas fue mayo de 2017 (6.305) y el de menos, enero de
+2016 (2.248). Las reservas bajan en invierno en los dos hoteles.
+
+El precio muestra estacionalidad en el resort: en 2016 pasó de 46,46 en
+enero a 176,88 en agosto. En el hotel de ciudad la variación es menor
+(de 77,57 en enero a 121,41 en septiembre de 2016).
+
+5. Países de origen
+Portugal aporta el 27,97 % de las estancias realizadas, seguido de Reino
+Unido (12,89 %), Francia (11,29 %), España (8,51 %) y Alemania (8,09 %).
+Llama la atención que las reservas de clientes de Portugal se cancelan
+mucho más (56,73 %) que las de Reino Unido (20,23 %) o Francia (18,58 %).
+El país "CN" aparece junto a "CHN" (China); no se han unido porque la
+fuente no confirma que sean el mismo.
+
+6. Comparación de segmentos de mercado
+Segmento                          Reservas   Cancelación   Precio mediano
+Agencia online                      56.408      36,76 %        107,95
+Agencia o turoperador offline       24.182      34,33 %         81,00
+Grupos                              19.791      61,11 %         73,33
+Directo                             12.582      15,37 %        105,00
+Empresas                             5.282      18,76 %         65,00
+Cortesía                               728      12,23 %         20,00
+Aviación                               235      22,13 %         95,00
+
+Los grupos cancelan más del 60 % de las reservas y las reservas directas
+solo el 15 %. La agencia online es el segmento más grande (47,32 % de las
+reservas) y el de precio mediano más alto. Cada reserva pertenece a un solo
+segmento, por lo que los grupos sí se pueden sumar.
+
+Tipo de depósito: las reservas "no reembolsables" aparecen canceladas en el
+99,36 % de los casos. Es un resultado contrario a lo esperable, y el 92,88 %
+de esas filas son idénticas a otra. Puede deberse a cómo se registraron
+ciertas reservas de grupos o agencias, pero no se ha podido confirmar; no se
+interpreta como que el depósito provoque la cancelación.
+
+Al quitar repeticiones, Grupos baja al 27,06 % y Agencia online al 35,38 %.
+El orden cambia, por lo que conviene comprobar los identificadores antes
+de modificar las condiciones para grupos. De 14.587 reservas no reembolsables
+quedan 1.038 y la cancelación sigue en el 94,70 %. En esas 1.038, Grupos
+registra el 95,90 % (659 reservas) y las agencias offline el 98,95 % (287).
+El detalle está en sensibilidad_segmentos.csv.
+
+7. Análisis estadístico
+Se usa la correlación de Spearman entre cada variable y la cancelación
+(0 = no, 1 = sí). Compara el orden de los valores y va de -1 a 1.
+
+Variable                         Correlación   Sin filas idénticas
+Antelación de la reserva            0,3164          0,2261
+Cancelaciones previas del cliente   0,2703          0,1266
+Precio medio por noche              0,0499          0,1421
+Noches reservadas                   0,0368          0,1043
+Cliente repetidor                  -0,0837         -0,0888
+Cambios en la reserva              -0,1843         -0,1238
+Plazas de parking solicitadas      -0,1976         -0,1863
+Peticiones especiales              -0,2587         -0,1279
+
+La antelación es la variable más relacionada con la cancelación en las dos
+versiones. Por tramos, se cancela el 9,60 % de las reservas hechas con
+0-7 días de antelación y el 67,65 % de las hechas con más de un año.
+El patrón se repite en los dos hoteles.
+
+Las reservas con peticiones especiales, cambios o plaza de parking se
+cancelan menos: el 47,77 % de las reservas sin peticiones se cancela, frente
+al 22,05 % de las que tienen una. Estas variables pueden indicar un cliente
+más comprometido con su viaje, pero el análisis no lo demuestra.
+
+Todas las correlaciones son débiles o moderadas: ninguna variable explica
+por sí sola la cancelación. No se controla el efecto conjunto de las
+variables.
+
+Contrastes de hipótesis
+El nivel de significación es 0,05. Con 119.210 reservas casi cualquier
+diferencia sale significativa, por lo que se indica el tamaño del efecto.
+
+a) Tipo de hotel y cancelación (chi-cuadrado)
+H0: el tipo de hotel y la cancelación son independientes.
+H1: la cancelación depende del tipo de hotel.
+Resultado: chi-cuadrado = 2.240,14; p < 0,001; V de Cramér = 0,137.
+Se rechaza H0. El hotel de ciudad cancela más (41,79 % frente al 27,77 %),
+pero el efecto es pequeño: el tipo de hotel explica poco por sí solo.
+
+b) Antelación y cancelación (Mann-Whitney, bilateral)
+H0: la antelación se distribuye igual en las reservas canceladas y en las
+realizadas.
+H1: la distribución es distinta.
+Resultado: U = 2.284.678.803; p < 0,001; correlación biserial = 0,378.
+Se rechaza H0. La mediana es de 113 días en las canceladas y de 45 en las
+realizadas. El efecto es moderado, el mayor de los contrastes realizados.
+Se usa esta prueba porque la antelación es muy asimétrica.
+
+Sin las filas idénticas también se rechaza H0 en los dos casos (p < 0,001),
+con efectos menores: V = 0,072 y correlación biserial = 0,292.
+
+Meteorología y cancelaciones
+Se compara el tiempo de la fecha prevista de llegada, contando cada reserva.
+Con al menos 1 mm de precipitación, la cancelación en Lisboa fue del 41,33 %
+frente al 41,89 % con menos lluvia. En Faro fue del 26,92 % frente al 27,90 %.
+Las diferencias son inferiores a un punto porcentual en las dos zonas.
+Con temperaturas medias de 20 °C o más, Faro registró un 32,34 % frente a
+un 24,88 % en días más frescos. En Lisboa fue un 41,19 % frente al 41,96 %.
+
+Contraste para cada zona (chi-cuadrado)
+H0: el tiempo del día de llegada y la cancelación son independientes.
+H1: la cancelación depende del tiempo de ese día.
+
+                        p-valor    V de Cramér   ¿Se rechaza H0?
+Lluvia, Lisboa           0,219        0,004            No
+Lluvia, Faro             0,142        0,007            No
+Temperatura, Lisboa      0,070        0,006            No
+Temperatura, Faro      < 0,001        0,081            Sí
+
+Respuesta: apenas cambia. Solo hay una diferencia significativa con la
+temperatura en Faro, y su efecto es muy pequeño. Sin las filas idénticas las
+cuatro pruebas salen significativas, pero los efectos siguen siendo pequeños
+(V entre 0,011 y 0,123). El detalle está en contraste_hipotesis.csv.
+
+La temporada y el tipo de cliente pueden influir. Muchas cancelaciones
+se deciden antes de conocer el tiempo de llegada. No se puede atribuir
+la cancelación a las condiciones de ese día.
+
+8. Visualización y dashboard
+Siete gráficos muestran las reservas mensuales, el precio mensual por hotel,
+los países de origen, la cancelación por segmento, la cancelación por
+antelación, las correlaciones y la meteorología. El dashboard de Excel permite elegir año,
+mes y hotel, y muestra seis indicadores, el top 10 de países del mes y la
+evolución de las reservas del año elegido. También muestra temperatura y lluvia,
+comparaciones de segmentos, antelación y precios, y la cancelación según la
+lluvia y la temperatura en Lisboa y Faro. La hoja Comparativa permite
+filtrar una tabla dinámica de reservas por periodo y hotel.
+
+9. Conclusiones
+- Más de un tercio de las reservas se cancela; el hotel de ciudad cancela
+  bastante más que el resort.
+- La tasa de cancelación aumenta con la antelación de la reserva. Es la
+  diferencia con mayor tamaño del efecto (0,378).
+- El tiempo del día de llegada apenas se relaciona con la cancelación.
+- Entre los segmentos identificados, Grupos tiene la tasa más alta al
+  conservar todas las reservas (61,11 %). Al retirar las filas repetidas,
+  Agencia online pasa al primer puesto (35,38 %), por delante de Grupos (27,06 %).
+- El resort depende mucho del verano: su precio por noche casi se cuadruplica
+  entre enero y agosto. El hotel de ciudad es más estable.
+- Conviene revisar cómo se registran los grupos y los depósitos antes de
+  cambiar garantías. En reservas con mucha antelación se podría probar
+  un recordatorio y comparar la cancelación con la de un grupo similar.
+
+10. Limitaciones
+- Son solo dos hoteles de Portugal; los resultados no representan al sector.
+- Los datos son de 2015-2017.
+- Las 31.994 filas idénticas cambian bastante las tasas (ver apartado 2).
+- La fuente no indica la moneda del precio. El ingreso es una estimación
+  (precio medio por noches), no la facturación real.
+- Las pruebas suponen reservas independientes. Las filas idénticas y las
+  reservas del mismo día, que comparten el mismo tiempo, pueden no serlo.
+  Los p-valores son orientativos.
+- Se estudian asociaciones; no se puede deducir que una variable cause la
+  cancelación.

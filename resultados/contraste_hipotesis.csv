@@ -1,0 +1,13 @@
+﻿pregunta,ambito,version,prueba,reservas,grupo_1,valor_1,grupo_2,valor_2,unidad,estadistico,p_valor,medida_efecto,tamano_efecto,rechaza_h0
+Tipo de hotel y cancelación,Ambos hoteles,Todas,Chi-cuadrado,119210,Hotel de ciudad,41.785935348584566,Hotel resort,27.767373336329815,% de cancelación,2240.136360232288,"< 0,001",V de Cramér,0.13708214253186476,Sí
+Antelación y cancelación,Ambos hoteles,Todas,Mann-Whitney,119210,Canceladas,113.0,Realizadas,45.0,mediana en días,2284678803.0,"< 0,001",Correlación biserial por rangos,0.3782174655018333,Sí
+Lluvia y cancelación,Lisboa,Todas,Chi-cuadrado,79163,1 mm o más,41.3334243210045,Menos de 1 mm,41.88872870452185,% de cancelación,1.513764807604518,"0,219",V de Cramér,0.004372885241043444,No
+Temperatura y cancelación,Lisboa,Todas,Chi-cuadrado,79163,20 °C o más,41.18987918851151,Menos de 20 °C,41.95569260731965,% de cancelación,3.29290897990538,"0,070",V de Cramér,0.006449540008712397,No
+Lluvia y cancelación,Faro,Todas,Chi-cuadrado,40047,1 mm o más,26.924535456958665,Menos de 1 mm,27.8952060506715,% de cancelación,2.1512349095005883,"0,142",V de Cramér,0.007329239686087689,No
+Temperatura y cancelación,Faro,Todas,Chi-cuadrado,40047,20 °C o más,32.33567696574857,Menos de 20 °C,24.88184485006519,% de cancelación,263.1977109574643,"< 0,001",V de Cramér,0.08106923223362265,Sí
+Tipo de hotel y cancelación,Ambos hoteles,Sin repetidas,Chi-cuadrado,87230,Hotel de ciudad,30.099110260164437,Hotel resort,23.483331370008244,% de cancelación,455.01345069997916,"< 0,001",V de Cramér,0.07222360817715044,Sí
+Antelación y cancelación,Ambos hoteles,Sin repetidas,Mann-Whitney,87230,Canceladas,80.0,Realizadas,38.0,mediana en días,980735833.5,"< 0,001",Correlación biserial por rangos,0.2922501956453223,Sí
+Lluvia y cancelación,Lisboa,Sin repetidas,Chi-cuadrado,53274,1 mm o más,29.006147540983605,Menos de 1 mm,30.34425702072896,% de cancelación,6.784384479441089,"0,009",V de Cramér,0.011284896305401493,Sí
+Temperatura y cancelación,Lisboa,Sin repetidas,Chi-cuadrado,53274,20 °C o más,31.636993855364736,Menos de 20 °C,29.618038442582552,% de cancelación,18.733215305011043,"< 0,001",V de Cramér,0.018752039498149208,Sí
+Lluvia y cancelación,Faro,Sin repetidas,Chi-cuadrado,33956,1 mm o más,19.589596754951085,Menos de 1 mm,24.03158071560558,% de cancelación,40.34086766727273,"< 0,001",V de Cramér,0.03446786275736018,Sí
+Temperatura y cancelación,Faro,Sin repetidas,Chi-cuadrado,33956,20 °C o más,29.687389239384704,Menos de 20 °C,19.074008766184694,% de cancelación,516.9499287519903,"< 0,001",V de Cramér,0.12338602619615392,Sí

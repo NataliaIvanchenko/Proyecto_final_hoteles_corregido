@@ -1,0 +1,31 @@
+﻿segmento,reservas,tasa_cancelacion,version,deposito
+Agencia o turoperador offline,24182.0,0.3433132081713671,Todas,Todos
+Agencia online,56408.0,0.3675897035881435,Todas,Todos
+Aviación,235.0,0.22127659574468084,Todas,Todos
+Cortesía,728.0,0.12225274725274725,Todas,Todos
+Directo,12582.0,0.15371165156572883,Todas,Todos
+Empresas,5282.0,0.18761832639151838,Todas,Todos
+Grupos,19791.0,0.6110858471022181,Todas,Todos
+Sin información,2.0,1.0,Todas,Todos
+Total,119210.0,0.370765875346028,Todas,Todos
+Agencia o turoperador offline,5006.0,0.9994007191370355,Todas,No reembolsable
+Agencia online,56.0,0.9464285714285714,Todas,No reembolsable
+Directo,19.0,0.8421052631578947,Todas,No reembolsable
+Empresas,334.0,0.9341317365269461,Todas,No reembolsable
+Grupos,9172.0,0.9932402965547318,Todas,No reembolsable
+Total,14587.0,0.9936244601357374,Todas,No reembolsable
+Agencia o turoperador offline,13855.0,0.14846625766871166,Sin repetidas,Todos
+Agencia online,51553.0,0.35384943650224043,Sin repetidas,Todos
+Aviación,226.0,0.19911504424778761,Sin repetidas,Todos
+Cortesía,692.0,0.12283236994219653,Sin repetidas,Todos
+Directo,11780.0,0.14745331069609507,Sin repetidas,Todos
+Empresas,4200.0,0.1211904761904762,Sin repetidas,Todos
+Grupos,4922.0,0.2706216984965461,Sin repetidas,Todos
+Sin información,2.0,1.0,Sin repetidas,Todos
+Total,87230.0,0.2752378768772211,Sin repetidas,Todos
+Agencia o turoperador offline,287.0,0.9895470383275261,Sin repetidas,No reembolsable
+Agencia online,18.0,0.8333333333333334,Sin repetidas,No reembolsable
+Directo,10.0,0.7,Sin repetidas,No reembolsable
+Empresas,64.0,0.703125,Sin repetidas,No reembolsable
+Grupos,659.0,0.9590288315629742,Sin repetidas,No reembolsable
+Total,1038.0,0.9470134874759152,Sin repetidas,No reembolsable

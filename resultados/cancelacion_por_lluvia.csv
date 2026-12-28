@@ -1,0 +1,5 @@
+﻿zona_clima,lluvia,reservas,dias,tasa_cancelacion
+Faro,1 mm o más,5274,106,0.26924535456958665
+Faro,Menos de 1 mm,34773,687,0.278952060506715
+Lisboa,1 mm o más,14654,146,0.413334243210045
+Lisboa,Menos de 1 mm,64509,647,0.4188872870452185
